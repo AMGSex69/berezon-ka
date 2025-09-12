@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to Orbita space theme color palette */
+  --background: #f5f5f5; /* Light gray background */
+  --foreground: #1a1a1a; /* Dark text */
+  --card: #ffffff; /* White cards with glassmorphic effect */
+  --card-foreground: #1a1a1a; /* Dark text on cards */
+  --popover: #ffffff; /* White popover background */
+  --popover-foreground: #1a1a1a; /* Dark popover text */
+  --primary: #3a0ca3; /* Deep purple primary */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #4361ee; /* Vibrant blue secondary */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #e8e8e8; /* Light gray for muted areas */
+  --muted-foreground: #6b7280; /* Gray muted text */
+  --accent: #4cc9f0; /* Sky blue accent */
+  --accent-foreground: #1a1a1a; /* Dark text on accent */
+  --destructive: #dc2626; /* Red for destructive actions */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #e5e7eb; /* Light gray borders */
+  --input: #ffffff; /* White input backgrounds */
+  --ring: rgba(58, 12, 163, 0.3); /* Purple focus rings */
+  --chart-1: #3a0ca3; /* Chart colors in space palette */
+  --chart-2: #4361ee;
+  --chart-3: #4cc9f0;
+  --chart-4: #7209b7;
+  --chart-5: #560bad;
+  --radius: 0.75rem; /* Modern rounded corners */
+  --sidebar: #ffffff; /* White sidebar */
+  --sidebar-foreground: #1a1a1a; /* Dark sidebar text */
+  --sidebar-primary: #3a0ca3; /* Purple sidebar sections */
+  --sidebar-primary-foreground: #ffffff; /* White primary sidebar text */
+  --sidebar-accent: #4361ee; /* Blue sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #e5e7eb; /* Light gray sidebar borders */
+  --sidebar-ring: rgba(58, 12, 163, 0.3); /* Purple sidebar focus rings */
+}
+
+.dark {
+  /* Updated dark mode with space theme */
+  --background: #0f0f23;
+  --foreground: #e2e8f0;
+  --card: #1e1e3f;
+  --card-foreground: #e2e8f0;
+  --popover: #0f0f23;
+  --popover-foreground: #e2e8f0;
+  --primary: #4361ee;
+  --primary-foreground: #ffffff;
+  --secondary: #4cc9f0;
+  --secondary-foreground: #0f0f23;
+  --muted: #1e1e3f;
+  --muted-foreground: #94a3b8;
+  --accent: #7209b7;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #e2e8f0;
+  --border: #374151;
+  --input: #1e1e3f;
+  --ring: rgba(67, 97, 238, 0.3);
+  --chart-1: #4361ee;
+  --chart-2: #4cc9f0;
+  --chart-3: #7209b7;
+  --chart-4: #3a0ca3;
+  --chart-5: #560bad;
+  --sidebar: #1e1e3f;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #4361ee;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #4cc9f0;
+  --sidebar-accent-foreground: #0f0f23;
+  --sidebar-border: #374151;
+  --sidebar-ring: rgba(67, 97, 238, 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Prevent page shift when modal opens by preserving scrollbar space */
+  body[data-scroll-locked] {
+    overflow: hidden !important;
+    padding-right: var(--scrollbar-width, 0px) !important;
+  }
+
+  /* Calculate scrollbar width dynamically */
+  html {
+    --scrollbar-width: calc(100vw - 100%);
+  }
+
+  /* Ensure modal content doesn't shift */
+  [data-radix-portal] {
+    --scrollbar-width: 0px;
+  }
+}
+
+/* Updated gradients to use space theme palette */
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, #4361ee 0%, #4cc9f0 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .shadow-space {
+    box-shadow: 0 8px 32px -8px rgba(58, 12, 163, 0.15), 0 4px 16px -4px rgba(67, 97, 238, 0.1);
+  }
+
+  .shadow-card-modern {
+    box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .glassmorphic {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Additional modal improvements */
+@layer components {
+  /* Smooth modal animations */
+  [data-state="open"][data-slot="dialog-content"] {
+    animation-duration: 200ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-state="closed"][data-slot="dialog-content"] {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Improved overlay backdrop */
+  [data-slot="dialog-overlay"] {
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+}
